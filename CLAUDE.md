@@ -21,18 +21,23 @@ The live booking form uses email, because open times come from the dashboard.
 
 ## Page order
 Hero (spinning photo carousel, bottom category carousel, side "Book a shoot" tab, Menu dropdown),
-statement, gallery (Pre-Birthday, Portraits, then the Portfolio wall), client reviews, services (`#work`), about, booking form.
+statement, gallery (Pre-Birthday, Portraits, Baby sets, Christmas sets, then the Portfolio wall), client reviews, services (`#work`), about, booking form.
 The old Pricing section was removed (owner's request, December 2026): prices belong in Top Packages.
 The booking form will move to its own page in the dashboard's style. Three designs are on a canvas for the owner to choose from:
 https://claude.ai/artifact/E3puJKMe1YGcEraNZKeRMs. Until then the form stays on the main page.
 The owner has set these designs aside for now (December 26, 2026).
 
-Portfolio: 40 photos with type buttons, "Show all" and a large view. Everything comes from the `PORTFOLIO` list in the script
-(file name, type, width divided by height). Picked for plain black, gray and white backdrops to match the site.
+**Only use photos already posted on the J.iE Studio Facebook page** (owner's rule, December 2026): clients gave permission before those were posted.
+Every photo is listed once, in `PHOTOS` in the script, by type of shoot and then by set ("file name, width divided by height").
+The walls below, the service previews and the large view all read from it.
+
+Baby sets: 42 first-birthday sets, one card each; a card opens that set's photos. Set names are descriptions, not the studio's official names.
+Christmas sets: three, given equal space: Snowy blue (2026, shown first), Giant gifts (2025), Red and white (2024). The front photos are in `XMAS` in the script.
+Portfolio: 100 highlights with type buttons and "Show all". The order is the `PORTFOLIO` list of file names. Color is welcome here (the owner asked to go beyond black and white).
 
 Services, in order: Top Packages (rounded grey containers drifting right to left; rests on hover, opens on click), search bar,
-six types of shoot (Portraits, Graduation, Pre-birthday, Christmas, Family, Maternity). Searching lists matching packages below the types. Each opens a preview
-pop-up with price, inclusions and a button that starts the booking. Modelled on Canva's template pages, in the site's own black and white.
+the owner's 14 types of shoot plus Christmas Mini Session. Searching lists matching packages below the types. Each opens a preview
+pop-up with price, inclusions, that type's photos and a button that starts the booking. A type with no photos shows the studio's mark and a Facebook link. Modelled on Canva's template pages, in the site's own black and white.
 Everything comes from the `SHOOTS` and `PACKAGES` lists in the script. Type names must match the types in the dashboard's Settings.
 Carousel speed is `SPEED` in the script. It loops endlessly and can be thrown, swiped or rolled like the hero.
 Entry and exit fade: the section arrives as a blank page, a line of text fades in, then the page fades into the section. Scrolling back up plays it in reverse
@@ -46,13 +51,13 @@ Later CSS rules near the end of `<style>` override earlier ones, so check for du
 - Keep the current look and animations unless the owner asks for a change.
 
 ## Photo slots
-- Hero: `1.jpg` to `12.jpg`. Weddings 1,5,9; Portraits 2,6,10; Fashion 3,7,11; Products 4,8,12.
-  Only the portraits are filled. Weddings are left blank on purpose for now.
-- `pre-birthday-1..5.jpg` (1 left, 2 large center, 3 and 4 small, 5 right)
-- `portraits-1..3.jpg` (1 left, 2 tall center, 3 right)
-- Portfolio: `portfolio-01..40.jpg` (large, 1600 px) and `portfolio-01..40-s.jpg` (for the wall, 760 px high).
-- Services: `graduation-1..2.jpg`, `christmas-1..2.jpg`, `family-1..2.jpg`, `maternity-1..2.jpg` (1 is the main photo).
-  Portraits and Pre-birthday reuse the photos above. Don't reuse `pre-birthday-2.jpg`: it shows a child's name.
+- Hero: 12 cards. Baby sets, Maternity and Couples use photos from the list; the Portraits cards are the owner's `2.jpg`, `6.jpg`, `10.jpg`.
+- Pre-Birthday panel: `pre-birthday-1`, `3`, `5.jpg` plus `baby-24` and `baby-33`. Portraits panel: `portraits-1..3.jpg`.
+- Everything else: `<type>-NN.jpg` (large, 1500 px) and `<type>-NN-s.jpg` (small, 640 px high). Types: `baby`, `kids`, `predebut`, `young-adult`,
+  `solo`, `maternity`, `gender-reveal`, `couple`, `prenup`, `family`, `family-mini`, `christmas-gifts`, `christmas-red`,
+  `christmas-blue`, `exclusive`, `adult-mini`, `newborn`, `graduation`. Every type of shoot has at least 11 photos.
+- Never show a readable name: check letter boards in baby sets, jerseys and ultrasound prints, and crop or skip.
+- Photos taken off the site are kept in `private/unused-photos/`.
 
 ## Still to do (need real information from the owner; don't invent it)
 - Confirm the booking email. It is set to the address on the Facebook page (`const EMAIL` in the script).
@@ -62,11 +67,9 @@ Later CSS rules near the end of `<style>` override earlier ones, so check for du
 - Six client reviews with names (placeholders now). Use real ones only.
 - Approve the About text (drafted only from facts on the Facebook page).
 - Instagram link (still points to instagram.com).
-- Fashion, Products and Wedding photos, or rename those categories to match real offerings.
 
 ## Before going live
-`private/portfolio-photo-list.csv` says which client each portfolio and service photo came from, with a consent column. It holds client
-names, so `.gitignore` keeps `private/` out of the public repo; leave it that way. The originals are on the owner's One Touch drive.
-The owner confirmed consent for these photos and asked for the upload on December 26, 2026. Check consent again for any photo added later.
-The photos show real clients, including children. Get consent (parents' for minors);
-one dinosaur-theme photo shows a child's name on a sign.
+`private/portfolio-photo-list.csv` gives each photo's original and the Facebook album it was posted in. Originals are on the owner's One Touch drive;
+70 (from `christmas-blue` to `graduation`, and `family-mini-07` on) were saved from the Facebook page into `private/from-facebook/`. It holds client
+names, so `.gitignore` keeps `private/` out of the public repo; leave it that way.
+The photos show real clients, including children. A photo that is not on the Facebook page needs consent first (parents' for minors).
