@@ -1,0 +1,4 @@
+# The staff dashboard is private: never upload it with the website
+/dashboard/
+/.claude/
+.DS_Store
