@@ -2,3 +2,5 @@
 /dashboard/
 /.claude/
 .DS_Store
+# Client names: never upload
+/private/
